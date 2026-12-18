@@ -154,8 +154,9 @@ export default defineConfig(() => {
       },
     ],
     build: {
-      target: 'chrome60',
-      cssTarget: 'chrome60',
+      // Prevent Vite 8's LightningCSS minifier from rewriting html[dir="rtl"] to :is(:lang(...))
+      // or stripping vh/overflow/grid-gap fallbacks needed by Android 8.0 WebView (Chrome 60).
+      cssMinify: false,
       chunkSizeWarningLimit: 1200,
     },
     resolve: {
